@@ -7,8 +7,10 @@
   edited mesh or texture is re-imported once. Deleted objects are removed. Optional **auto-sync** while you edit.
 - **Safe with in-world edits:** slots and components you add by hand in Resonite (grabbables, lights, ProtoFlux)
   are left alone, even through a full rebuild.
-- **Only what's visible:** collections excluded from the view layer or disabled for render (such as the
-  generated `RB Assets` sources) are not sent as objects of their own.
+- **Visibility:** hiding an object or collection in Blender (eye icon, viewport toggle, render toggle) hides it
+  in Resonite. Collections excluded from the view layer or disabled for render (such as the generated
+  `RB Assets` sources) are not sent as objects of their own.
+- **Blendshapes:** shape keys arrive as Resonite blendshapes; changing a value only updates its weight.
 - **Shared assets:** meshes, materials and textures are imported once and reused.
 
 ## Look

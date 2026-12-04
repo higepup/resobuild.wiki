@@ -20,7 +20,10 @@ shared textures, materials and meshes.
 - Child collections that are **excluded from the view layer** or **disabled for render** are skipped, with
   everything in them. The generated `RB Assets/<Kind>` collections are like this, so scatter sources never show
   up in-world on their own. Scatter layers still use them.
-- Objects disabled for render arrive as inactive slots.
+- Hidden objects arrive as inactive slots. That covers the eye icon, the viewport (monitor) toggle, hiding a
+  collection, and *Disable in Renders*. Showing the object again activates the slot. Collision-only (`*_col`)
+  objects only follow *Disable in Renders*, so you can hide them while you work and keep their colliders.
+- Shape keys arrive as blendshapes (see below).
 
 ## What syncing changes
 
@@ -36,7 +39,21 @@ shared textures, materials and meshes.
 
 Slots and components you add by hand in Resonite (lights, grabbables, ProtoFlux) are never touched, even by
 **Rebuild all**. Add them in their own slots, or on object slots: there ResoBuild only owns `MeshRenderer`,
-`MeshCollider`, `BoxCollider` and `LODGroup`.
+`SkinnedMeshRenderer`, `MeshCollider`, `BoxCollider` and `LODGroup`.
+
+## Blendshapes
+
+Shape keys become Resonite blendshapes. The object gets a `SkinnedMeshRenderer` whose blend shape weights are
+your shape key values:
+
+- Changing a value (by hand, a driver or animation) is a small weight update on the next sync. The mesh is not
+  sent again.
+- A muted shape key weighs 0.
+- The shapes are measured through the object's modifiers, so a mirrored or bevelled mesh deforms the same way
+  in Resonite.
+- **Chunked** objects (Chunk Size > 0) and collision-only objects get their shape keys baked in at the current
+  values instead: a value change then re-sends the mesh. The same happens if a modifier changes the mesh's
+  topology when a shape key moves, and for absolute (non-relative) shape keys.
 
 ## Per-object settings
 

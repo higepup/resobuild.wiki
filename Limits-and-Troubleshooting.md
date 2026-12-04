@@ -8,6 +8,10 @@
   is the same.
 - **Changing one terrain layer regenerates every tile.**
 - **The overlay needs a Blender window**, not a background (command-line) Blender.
+- **Chunked objects bake their shape keys.** Blendshapes need a single renderer, so objects with Chunk Size > 0
+  get their shape keys applied at the current values.
+- **Hiding a parent hides its children in Resonite.** In Blender, hiding a parent object leaves its children
+  visible; in Resonite an inactive slot deactivates everything under it.
 - **No package export.** Save the world in Resonite, or export a package in-game.
 
 ## Troubleshooting
@@ -27,6 +31,9 @@ the scatter layer. See [[Scatter and Assets]].
 
 **Objects I didn't expect show up in-world.** Set **Collection** in the panel to the collection that holds your
 world, or exclude the extra collections from the view layer.
+
+**An object is missing in Resonite.** Check that it isn't hidden in Blender: the eye icon, the viewport toggle
+and hidden collections now hide its slot too.
 
 **Something I parented in Resonite disappeared.** Deleting an object in Blender deletes its slot, including
 anything under it in-world. Keep hand-made content in its own slots.
