@@ -13,7 +13,8 @@ one terrain. Select a layer to tune it:
 - **Collection:** the objects to place.
 - **Density** (per m²), **Min Distance** (Poisson spacing) and **Seed**.
 - **On surface layers** (for example trees on grass only), **Height** range, **Max Slope** and an optional
-  attribute **Mask**.
+  attribute **Mask**. Surface layer brushes count too: paint grass and the grass scatter follows; erase rock and
+  its scatter goes (see [[Surface Layers]]).
 - **Clustering** into groups, **Scale** range, **Random Rotation**, **Align to Ground** and **Sink**.
 - **Sync As:**
   - *Merged:* one chunked mesh, chunked with the terrain (at least 32 m). Fastest in Resonite; use it for plants

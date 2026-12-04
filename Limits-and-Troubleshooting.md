@@ -13,6 +13,9 @@
 - **Hiding a parent hides its children in Resonite.** In Blender, hiding a parent object leaves its children
   visible; in Resonite an inactive slot deactivates everything under it.
 - **No package export.** Save the world in Resonite, or export a package in-game.
+- **Brushes work from straight above.** They can't reach overhangs or terrain under other terrain. This rarely
+  matters on heightfield terrain.
+- **Brushes paint whole faces.** Each terrain face has one material, so a brush edge follows the face grid.
 
 ## Troubleshooting
 
@@ -25,6 +28,10 @@ object and keeps everything you added by hand.
 
 **Textures look blurry in Resonite.** Set the Image Texture node to *Closest* (or press **Pixel-sharp
 textures**). Other interpolation modes arrive Bilinear and compressed.
+
+**A brush does nothing.** Check that it is in that layer's brush collection (paint or erase), that it is a mesh
+or a curve with a *Bevel Depth*, and that the layer is enabled. Where a later layer's paint brush overlaps it,
+the later layer wins. See [[Surface Layers]].
 
 **A scatter layer is empty.** Check its **Collection**: it must have objects and must not contain the terrain or
 the scatter layer. See [[Scatter and Assets]].

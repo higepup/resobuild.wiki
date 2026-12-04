@@ -36,6 +36,8 @@
   when you regenerate. See [[Terrain]].
 - **Surface layers:** rule-based grass, dirt, sand, snow and rock by height, slope and masks, evaluated live in
   Geometry Nodes. See [[Surface Layers]].
+- **Brushes:** paint or erase any surface layer by hand with circle, plane or path brushes (meshes and beveled
+  curves seen from above). They stay live, survive regenerating the terrain, and are never synced.
 - **Water:** a chunked pixel-water plane at any level; the beach follows the water line. See [[Water]].
 - **Scatter layers:** place trees, rocks or any collection over a terrain by surface layer, height, slope and
   masks, with Poisson spacing, clustering and random scale and rotation. See [[Scatter and Assets]].

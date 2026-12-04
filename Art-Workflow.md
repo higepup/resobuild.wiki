@@ -97,6 +97,10 @@ hold. Use the overlay's *Slope* and *Height* channels to pick thresholds and *Su
 result. **Breakup** jitters the borders so they don't follow the mesh grid. Masks can use the generator's
 attributes (`rb_flow` for paths along runoff, `rb_wet` for lush valley floors) or any attribute you paint.
 
+**Paint by hand with brushes.** Each layer's **Brushes** box adds circle, plane or path brushes at the 3D cursor.
+A paint brush forces the layer under it; an erase brush switches its rules off. A path brush on Dirt makes a
+trail. Brushes stay live and are never synced. See [[Surface Layers]].
+
 **Painting directly on a model in Blender** (props, details):
 - Image Texture node on **Closest** (otherwise the viewport is blurry).
 - Brush falloff **Constant**, antialiasing off, small spacing, radius about one texel. Load your palette as the
