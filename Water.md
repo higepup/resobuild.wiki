@@ -3,7 +3,7 @@ the chosen level.
 
 - The plane is chunked like the terrain.
 - The terrain's *Sand* surface layer moves to the water line, so beaches follow the water.
-- The water level is stored on the terrain; [[Scatter and Assets|Populate]] uses it to keep plants above water.
+- The water level is stored on the terrain; [[Populate|Scatter and Assets]] uses it to keep plants above water.
 
 Check the level with the overlay's *Height* channel and contour lines (see [[Visualisation]]).
 

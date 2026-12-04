@@ -30,7 +30,7 @@ Press **Generate**, or turn on **Auto Generate** for small terrains. **Resolutio
 simulation cell; coarser is faster while you explore.
 
 Generation writes the heights and these masks onto the terrain, for [[Surface Layers]] and
-[[Scatter and Assets|scatter layers]] to use:
+[[scatter layers|Scatter and Assets]] to use:
 
 | Attribute | Meaning |
 |---|---|
