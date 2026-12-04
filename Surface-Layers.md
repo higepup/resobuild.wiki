@@ -25,7 +25,8 @@ The base layer has paint brushes only; they force the base material. A layer can
 
 To add a brush, place the 3D cursor and press a button in the layer's **Brushes** box. The brush appears just
 above the terrain, in an `RB Brushes/<terrain> <layer>` (or `... Erase`) collection that is created on first
-use. Brushes show as wireframes.
+use. Brushes show as wireframes. The new brush is selected so you can move it straight away; its sidebar
+names the terrain and layer it paints, and **Select Terrain** takes you back to the layer.
 
 - **Circle:** 4 m radius.
 - **Plane:** 8 m across.
@@ -34,7 +35,8 @@ use. Brushes show as wireframes.
 
 Brushes are live: move, scale, reshape or delete one and the terrain updates, as with sculpting. They are
 separate objects, so they survive regenerating the terrain, tiling and resolution changes. The layer's
-**Breakup** also roughens brush edges.
+**Breakup** also roughens brush edges. Hiding a brush in the viewport doesn't switch it off: delete it, or move
+it out of the collection.
 
 **Priority.** Paint wins over every layer's rules, whatever the layer order. Where paint brushes of two layers
 overlap, the later layer wins.
