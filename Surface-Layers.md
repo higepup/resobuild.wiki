@@ -47,6 +47,23 @@ scatter grows there; erase rock and its scatter goes too. See [[Scatter and Asse
 **Brushes stay in Blender.** The `RB Brushes` collection is disabled for render, and sync skips render-disabled
 collections, so brushes are never sent to Resonite.
 
+## Blend Layers
+
+Turn on **Blend Layers** under the surface layer list for soft, ragged borders between layers in Resonite instead
+of one-cell steps. It is on for new terrains.
+
+- **Width** (2 m by default): how far a border fades from one layer to the next. Lower keeps small painted
+  details crisp; higher gives broad transitions.
+- **Transition** (0.05 by default): how sharp the blend is. Small values let each texture's brighter pixels win
+  near a border, giving pixel-art edges; larger values give a smoother fade.
+- Only flat-ish (top) faces blend. Cliffs and terrace walls keep their own layer's texture, with edges along the
+  geometry.
+- Each chunk blends at most 4 layers. If more meet in one chunk, the least-used one is replaced there by its
+  nearest neighbour layer.
+- Blending uses each layer's texture and colour; Unlit, Cutout and Transparent don't apply to blended faces.
+- Rules, brushes and scatter work as before. Material Preview in Blender shows the blend.
+- Needs a terrain made with **Add Terrain** (the ResoBuild Terrain modifier).
+
 ## Tips
 
 - Use the overlay's *Slope* and *Height* channels to pick thresholds, and *Surface Layers* to check the result

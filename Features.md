@@ -36,6 +36,8 @@
   when you regenerate. See [[Terrain]].
 - **Surface layers:** rule-based grass, dirt, sand, snow and rock by height, slope and masks, evaluated live in
   Geometry Nodes. See [[Surface Layers]].
+- **Blended borders:** optional height-blended transitions between surface layers in Resonite: ragged,
+  pixel-like edges instead of grid steps. See [[Surface Layers]].
 - **Brushes:** paint or erase any surface layer by hand with circle, plane or path brushes (meshes and beveled
   curves seen from above). They stay live, survive regenerating the terrain, and are never synced.
 - **Water:** a chunked pixel-water plane at any level; the beach follows the water line. See [[Water]].
