@@ -31,7 +31,7 @@
 ## World building
 
 - **Terrain generator:** layered noises, hydraulic and thermal erosion, terraces, roads and rivers along curves,
-  presets (plateaus, hills, mountains, island, canyon), tiled generation with no size limit; flat shading,
+  presets (plateaus, hills, mountains, island, canyon), tiled generation with no size limit, resizing that keeps your sculpting; flat shading,
   pixel-consistent UVs on slopes and cliffs. Every parameter stays live in Blender, and your sculpting is kept
   when you regenerate. See [[Terrain]].
 - **Surface layers:** rule-based grass, dirt, sand, snow and rock by height, slope and masks, evaluated live in

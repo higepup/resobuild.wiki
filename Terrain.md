@@ -55,6 +55,21 @@ together, so there is no size limit. Both settings are in the stack panel's **Ti
 The terrain is sculptable. Generated heights are added on top of the base mesh, so regenerating keeps your
 sculpting.
 
+## Resize
+
+**Resize Terrain** (stack panel) makes the terrain bigger or smaller around its centre. Set **Width**, **Depth**
+and **Cell**; the dialog shows how many faces that makes.
+
+- Your sculpting stays where it is, unstretched. New ground starts flat, then the layers regenerate over the
+  whole new area.
+- **Cell** starts at the current grid spacing. Keep it to keep the mesh detail, or raise it for a big world
+  (1 km at 1 m is a million faces; 2 m is a quarter of that).
+- The terrain's water is resized with it, at the same level. Surface layers, brushes and scatter follow by
+  themselves.
+- Layers that depend on the terrain size change shape: *Island Falloff* measures its radius as a fraction of the
+  size, and erosion runs over the new area, so the old part can shift a little.
+- Don't scale the object instead: that stretches the terrain, its features and its textures.
+
 ## Roads and rivers
 
 Draw a curve object, add a *Path / River* layer and pick the curve. Give it a *Depth* and *Carve Only* for a river
@@ -72,8 +87,11 @@ The *ResoBuild Terrain* modifier does the final shaping. Adjust it in the modifi
 
 UVs are projected per face, so pixels stay one size on slopes and walls. Faces are flat shaded.
 
+Changes here are live: the terrain updates straight away, with no need to press **Generate**.
+
 Note that the modifier's *Tile Size* (texture repeat) and the stack's *Tile Size* (generation tiles) are
-different settings.
+different settings. Changing the stack's one needs a **Generate** (or **Auto Generate**), like any other stack
+setting.
 
 ## Big worlds
 
