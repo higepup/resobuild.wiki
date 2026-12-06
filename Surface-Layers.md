@@ -56,8 +56,9 @@ of one-cell steps. It is on for new terrains.
   details crisp; higher gives broad transitions.
 - **Transition** (0.05 by default): how sharp the blend is. Small values let each texture's brighter pixels win
   near a border, giving pixel-art edges; larger values give a smoother fade.
-- Only flat-ish (top) faces blend. Cliffs and terrace walls keep their own layer's texture, with edges along the
-  geometry.
+- Cliffs and terrace walls blend too: the ground layer on top fades down the wall, and the layer at the foot
+  creeps up it, over **Width** (at most half the wall's height, so short terraces still show their rock). The
+  ground next to a cliff keeps its own layer.
 - Each chunk blends at most 4 layers. If more meet in one chunk, the least-used one is replaced there by its
   nearest neighbour layer.
 - Blending uses each layer's texture and colour; Unlit, Cutout and Transparent don't apply to blended faces.
