@@ -35,6 +35,18 @@ shared textures, materials and meshes.
 - Objects you haven't changed are not read again, so a resync of an unchanged world is fast. After a Blender
   restart the first sync converts everything once more; the result is the same.
 
+## Connecting to a world you already synced
+
+**Sync** finds what it put in the world before and continues from there; nothing is sent twice.
+
+- It works after restarting Blender or Resonite, when you renamed the build or moved it under another slot, and when
+  a single object's slot was parented somewhere else (it goes back under the build, in the same place).
+- Save the .blend after syncing: it holds the IDs that link objects to their slots. Without them, objects and
+  materials are recognised by name, and objects take the place they have in the world.
+- Something you **moved in Resonite** moves in Blender on the next sync. If you moved it in Blender too, Blender's
+  place counts.
+- Objects that aren't in the Blender file are still removed from the build, so open the right file before you sync.
+
 ## Working in Resonite on top
 
 Slots and components you add by hand in Resonite (lights, grabbables, ProtoFlux) are never touched, even by
