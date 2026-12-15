@@ -22,6 +22,9 @@
 
 ## Scale and performance
 
+- **Texture atlases:** atlas groups put their objects' textures on shared pages at sync, and can merge them
+  into one mesh with one renderer and one collider, for fewer textures, materials and draw calls. Nothing in
+  Blender changes. See [[Texture Atlases]].
 - **Colliders:** per object, a mesh or box collider. Objects named `*_col` are collision only.
 - **Chunking:** big meshes split into chunks in Resonite, so it can cull them. Edits re-send only the chunks they
   touch.

@@ -16,6 +16,7 @@ Resonite session over [ResoniteLink](https://github.com/Yellow-Dog-Man/ResoniteL
 | [[Terrain]] | Presets, terrain layers, Generate, tiling, the terrain modifier, sculpting |
 | [[Surface Layers]] | Painting grass, dirt, sand, snow and rock by height, slope and masks |
 | [[Scatter and Assets]] | Scatter layers, Populate, procedural assets, your own props |
+| [[Texture Atlases]] | Atlas groups: shared texture pages, merged meshes, the Merged Collider |
 | [[Water]] | Pixel-water planes and the beach line |
 | [[Visualisation]] | Layer thumbnails, Preview Up To Layer, the terrain overlay |
 | [[Limits and Troubleshooting]] | Known limits and fixes for common problems |

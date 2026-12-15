@@ -7,6 +7,7 @@
 **Using ResoBuild**
 
 - [[Syncing]]
+- [[Texture Atlases]]
 - [[Terrain]]
 - [[Surface Layers]]
 - [[Scatter and Assets]]
