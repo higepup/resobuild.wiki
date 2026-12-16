@@ -12,6 +12,10 @@
   get their shape keys applied at the current values.
 - **Hiding a parent hides its children in Resonite.** In Blender, hiding a parent object leaves its children
   visible; in Resonite an inactive slot deactivates everything under it.
+- **Vertex Colours light leaves out texture glow.** A material that glows through its own emission texture (not its
+  albedo texture) doesn't glow on objects baked with the Vertex Colours layout: vertex colours can't hold the
+  texture's detail, and the glow smeared across faces like a highlight. It still lights what's around it, and the
+  bake names those objects. Put them in a light group with a light map layout to keep the glow.
 - **No package export.** Save the world in Resonite, or export a package in-game.
 - **Brushes work from straight above.** They can't reach overhangs or terrain under other terrain. This rarely
   matters on heightfield terrain.
