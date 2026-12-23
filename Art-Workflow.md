@@ -160,7 +160,7 @@ Per-object settings in the sidebar (more in [[Syncing]]):
 | Setting | What it does | Guidance |
 |---|---|---|
 | **Chunk Size** | Splits the mesh into squares in Resonite. Resonite can cull chunks out of view; an edit re-sends only touched chunks. | Terrain: 16 m (the default) for small worlds, 32–64 m for 512 m–1 km. Bigger chunks mean fewer slots and draw calls but coarser culling and bigger re-sends. 0 for props. |
-| **LOD Levels** (0–2) | Coarser copies of each chunk for distance: a grid of chunk/8 (LOD1) and chunk/4 (LOD2). | 2 on terrains (the default). If the mesh cell is already as coarse as chunk/8, LOD1 saves little: raise Chunk Size or drop a level. |
+| **LOD Levels** (0–2) | Coarser copies for distance: of each chunk (a grid of chunk/8, then chunk/4), or of a whole prop (see [Prop LODs](Syncing#prop-lods)). | 2 on terrains (the default). If the mesh cell is already as coarse as chunk/8, LOD1 saves little: raise Chunk Size or drop a level. On props: 1–2 for dense ones (trees, bevelled rocks), 0 for a few dozen triangles. |
 | **Cull Below** | Hides a chunk smaller than this fraction of the screen height. | Scatter layers: 0.02 by default, 0.06 for grass tufts. Raise it for small clutter; keep 0 on terrain and water. |
 
 Merged scatter layers chunk with the terrain (at least 32 m). For worlds of 1 km and more, a 2 m mesh cell, 1 m

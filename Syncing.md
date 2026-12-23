@@ -75,9 +75,23 @@ Select an object to see these in the sidebar:
 |---|---|---|
 | **Collider** | None, Mesh or Box. | For complex props, use Box or model a simplified `*_col` object instead. Objects named `*_col` are collision only and never rendered. In a merged atlas group, **Merged Collider** makes the whole group collide instead; see [[Texture Atlases]]. |
 | **Chunk Size** | Splits the mesh into squares in Resonite. Resonite can cull chunks out of view, and an edit re-sends only touched chunks. 0 means one mesh. | Terrain: 16 m (the default) for small worlds, 32–64 m for 512 m–1 km. Bigger chunks mean fewer slots and draw calls but coarser culling and bigger re-sends. 0 for props. |
-| **LOD Levels** (0–2) | Coarser copies of each chunk for distance: a grid of chunk/8 (LOD1) and chunk/4 (LOD2), joined without cracks. Colliders use the coarsest. | 2 on terrains (the default). If the mesh cell is already as coarse as chunk/8, LOD1 saves little: raise Chunk Size or drop a level. |
-| **Cull Below** | Hides a chunk smaller than this fraction of the screen height. | Scatter layers: 0.02 by default, 0.06 for grass tufts. Keep 0 on terrain and water. |
+| **LOD Levels** (0–2) | Coarser copies for distance. On a chunked mesh: of each chunk, on a grid of chunk/8 (LOD1) and chunk/4 (LOD2), joined without cracks. On anything else (a prop, or an object a scatter layer places): of the whole object; see [Prop LODs](#prop-lods). Colliders use the coarsest. | 2 on terrains (the default). If the mesh cell is already as coarse as chunk/8, LOD1 saves little: raise Chunk Size or drop a level. |
+| **Cull Below** | Hides a chunk, or a prop, smaller than this fraction of the screen height. | Scatter layers: 0.02 by default, 0.06 for grass tufts. Keep 0 on terrain and water. |
 | **Pixel-sharp textures** | Sets the object's image textures to *Closest*. | |
+
+### Prop LODs
+
+An object that isn't chunked gets LODs of the whole object. Set them on the object itself; where a scatter layer
+places it, its instances use them too.
+
+| Setting | What it does |
+|---|---|
+| **LOD Levels** (0–2) | How many coarser versions. They take over at 15% and 5% of the screen height. |
+| **Detail per Level** | Share of the triangles a generated level keeps: 0.4 (the default) gives LOD1 40% and LOD2 16%. Generated levels are Blender's Decimate (Collapse) on a copy; your mesh isn't changed. |
+| **LOD1 Mesh**, **LOD2 Mesh** | Your own mesh for that level instead of a generated one. Its position doesn't matter (model it at the same origin). It isn't synced or scattered on its own. |
+| **Cull Below** | Hides the object smaller than this fraction of the screen height. |
+
+Objects with shape keys, baked light or atlased textures are sent without LODs.
 
 ## Materials
 

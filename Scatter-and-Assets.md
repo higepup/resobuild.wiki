@@ -22,6 +22,19 @@ one terrain. Select a layer to tune it:
   - *Instances:* one slot per object, all sharing one mesh. Use it only for things you'll make interactive in
     Resonite.
 
+### LODs of scattered objects
+
+Give the objects in the source collection their own **LOD Levels** (and optionally **Detail per Level** or your own
+**LOD1/LOD2 Mesh**; see [Prop LODs](Syncing#prop-lods)). A scatter layer then uses them:
+
+- *Merged:* each instance stays whole in one chunk, and every chunk gets as many LOD levels as the most detailed
+  object in the collection, built from the objects' LOD meshes. Objects without LODs keep their full mesh. The
+  layer's **Cull Below** hides whole chunks; the layer's own LOD Levels don't apply.
+- *Instances:* every instance gets its object's LOD levels and Cull Below.
+
+LODs pay off for denser props (trees, bevelled rocks, bought assets). A bush of a few dozen triangles saves little;
+culling and Merged chunks do most of the work there.
+
 ### Picking the source collection
 
 A scatter layer can't use a collection that contains the terrain or the layer itself (Blender would refuse it as
